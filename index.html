@@ -464,6 +464,11 @@ dialog::backdrop{background:#101010aa;backdrop-filter:blur(9px)}
 
 @media(max-width:350px){.caption span:last-child{max-width:14ch}.headerRight{gap:4vw}.caption{align-items:baseline}}
 
+/* Brushstroke poster */
+.brushPoster{width:min(78vw,25rem);margin:clamp(64px,7vw,130px) auto 0;scroll-margin-top:6vh}
+.brushPoster img{width:100%;height:auto;box-shadow:0 5px 48px #100c0315,0 0 1px #100c0380}
+.brushPoster figcaption{justify-content:center;margin-top:1.5rem}
+
 /* Countdown */
 .overlap{-webkit-mask-image:linear-gradient(#000 42%,transparent 60%);mask-image:linear-gradient(#000 42%,transparent 60%)}
 #countdown b{font:400 2.5em/1 Display,Georgia,serif;letter-spacing:-.05em;color:var(--red);margin-right:.08em;font-variant-numeric:lining-nums}
@@ -1126,6 +1131,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <p>Choose the place that tells your city’s story. Bring the people who make it yours. We plan to preserve each street’s full performance, with every dancer and crew named.</p>
   <button class="joinButton" data-join>Propose your location</button>
   <button class="textLink" data-poster>Make your crew’s poster</button>
+  <figure class="brushPoster" id="poster">
+   <img src="Hideaway_100_Poster.webp" width="756" height="1344" loading="lazy" alt="Hideaway 100 poster. A dancer painted in bold brushstrokes, with red hair, braces and red trainers, throws one arm out. The world in one take. April 2027.">
+   <figcaption><a class="textLink" href="Hideaway_100_Poster.png" download="Hideaway_100_Poster.png">Download this poster</a></figcaption>
+  </figure>
 </section>
 <section class="features gutter" id="archive">
  <div class="featureHeading"><h2>Other <em>streets.</em></h2>
