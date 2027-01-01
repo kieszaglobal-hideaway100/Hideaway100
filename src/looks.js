@@ -1,5 +1,5 @@
 // People, by what they put on that morning. Paint, not portraits.
-export const HER = { skin: '#fbae72', sleeve: '#f03a17', sleeves: .62, hand: '#ff9a0a', thumb: '#ff4fa0', legs: '#0b55c4', patch: '#16264f', shoe: '#e5210f', sock: '#ff4fa0', hair: '#e5210f', style: 'curls', top: '#fdfcf8', crop: true, band: '#16264f', braces: '#16264f', face: 1 };
+export const HER = { skin: '#fbae72', sleeve: '#f03a17', sleeves: .8, fore: '#ff9a0a', hand: '#e5210f', thumb: '#ff4fa0', legs: '#0b55c4', edge: '#1fa79a', patch: '#16264f', shoe: '#e5210f', sock: '#ff4fa0', hair: '#e5210f', style: 'curls', top: '#efece4', crop: true, band: '#16264f', braces: '#16264f' };
 const S = { umber: '#5a2e1c', cocoa: '#7b4325', chestnut: '#9c5a31', amber: '#c4814a', honey: '#dda06a', sand: '#efbf92', rose: '#f2b7a0' };
 const H = { ink: '#1b1a22', bark: '#3b2417', rust: '#a6431b', straw: '#e2ae4c', silver: '#b9bcc4', plum: '#5c2350' };
 const C = { cobalt: '#0b55c4', navy: '#16264f', teal: '#1fa79a', pink: '#ff4fa0', orange: '#ff8a0a', red: '#e5210f', sun: '#ffc21a', leaf: '#2f8f4e', mint: '#8fd3b6', lilac: '#a58be0', violet: '#6a3fc0', sky: '#5cb3ea', brick: '#b8492a', milk: '#e4e8ea', slate: '#4a566e', clay: '#d6704a', wine: '#8c1d3f' };
