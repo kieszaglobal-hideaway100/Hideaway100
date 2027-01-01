@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fafaf8">
 <title>Hideaway 100 — Kiesza Global</title>
-<meta name="description" content="For four minutes and eleven seconds, the world becomes one street. Kiesza’s Hideaway, danced live on 100 streets at once. 11 April 2027. An idea from her fans.">
+<meta name="description" content="A global dance initiative. 100 streets. One song. One moment. A celebration of music, freedom and the joy of being human. Kiesza’s Hideaway, 11 April 2027. An idea from her fans.">
 <meta property="og:title" content="Hideaway 100 — Kiesza Global">
-<meta property="og:description" content="For four minutes and eleven seconds, the world becomes one street. Kiesza’s Hideaway, danced live on 100 streets at once. 11 April 2027. An idea from her fans.">
+<meta property="og:description" content="A global dance initiative. 100 streets. One song. One moment. A celebration of music, freedom and the joy of being human. Kiesza’s Hideaway, 11 April 2027. An idea from her fans.">
 <meta property="og:url" content="https://hideaway100.com/">
 <meta property="og:image" content="https://hideaway100.com/Hideaway_100_Story.jpg">
 <meta property="og:image:width" content="1080">
@@ -1038,25 +1038,34 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  */
 
-/* The first words, and the one fact under them */
-.what{font:400 clamp(2.8rem,4.6vw,7.4rem)/.98 Display,Georgia,serif;letter-spacing:-.055em;text-align:center;margin:clamp(22px,2vw,64px) auto 0}
+/* The heading */
+.title{text-align:center;margin:clamp(20px,1.7vw,56px) auto clamp(20px,1.9vw,56px)}
+.title h2{display:flex;justify-content:center;align-items:center;gap:.16em;font:400 clamp(4.6rem,8.4vw,13.6rem)/.8 Display,Georgia,serif;letter-spacing:-.035em}
+.title img{height:.72em;width:auto;max-width:none}
+.title .kind{font:400 clamp(1.7rem,2.6vw,4.2rem)/1.05 Display,Georgia,serif;letter-spacing:-.045em;margin-top:.42em}
+.title .line{font-size:var(--unit);line-height:1.4;letter-spacing:-.025em;margin-top:.62em}
+.title .joy{font:italic 400 clamp(1.45rem,2.05vw,3.3rem)/1.12 Display,Georgia,serif;letter-spacing:-.04em;color:var(--red);text-wrap:balance;margin-top:.3em}
+.overlap{display:none}
+
+/* His line, right above the dancers */
+.what{font:400 clamp(2.8rem,5.1vw,8.2rem)/.98 Display,Georgia,serif;letter-spacing:-.055em;text-align:center;margin:0 auto;padding:clamp(30px,3.4vw,90px) 0 0}
 .what em{color:var(--red);display:block}
-.fact{text-align:center;font-size:var(--unit);line-height:1.45;letter-spacing:-.025em;margin:clamp(12px,1.1vw,34px) auto clamp(20px,1.9vw,56px)}
 
 /* The introduction */
 .overture .listening{font-size:clamp(2.8rem,5.5vw,8.8rem);line-height:1;letter-spacing:-.05em;max-width:13.5em;margin:.62em auto 0;text-wrap:balance}
 .overture .ask{max-width:14.5em;margin-top:.5em}
-.overture .listeningNote{margin-top:2.6em}
-.overture{padding-bottom:clamp(44px,4vw,92px)}
-.overture .joy{font:italic 400 clamp(1.55rem,2.05vw,3.2rem)/1.16 Display,Georgia,serif;letter-spacing:-.035em;max-width:17em;margin-top:.75em;text-wrap:balance}
-.overture .listeningNote strong{font-weight:700;letter-spacing:-.01em}
+.overture{padding-bottom:clamp(50px,5vw,120px)}
 @media(max-width:740px){
- .what{font-size:clamp(2.1rem,11.7vw,4.3rem);line-height:.95;margin:clamp(16px,2.8svh,32px) auto 0}
- .fact{font-size:1rem;line-height:1.38;max-width:19.5em;text-wrap:balance;margin:.85rem auto 1rem}
- .monument:before{content:none}
+ .title{margin:clamp(14px,2.4svh,28px) auto 1.15rem}
+ .title h2{flex-direction:column;gap:.1em;font-size:18.1vw;line-height:.76}
+ .title img{height:auto;width:min(56%,300px)}
+ .title .kind{font-size:clamp(1.5rem,7.3vw,2.6rem);margin-top:.5em}
+ .title .line{font-size:clamp(.94rem,4.35vw,1.25rem);margin-top:.5em}
+ .title .joy{font-size:clamp(1.3rem,6.1vw,2.2rem);margin-top:.34em}
+ .what{font-size:clamp(2.1rem,11.4vw,4.3rem);line-height:.95;padding-top:20px}
  .cinema{height:clamp(84vw,46svh,117vw)}
  .overture .listening{font-size:8.9vw;line-height:1.05}
- .overture{padding-bottom:30px}
+ .overture{padding-bottom:44px}
 }
 </style><link rel="stylesheet" href="dancers.css">
 <script type="module" src="dancers.js" onerror="document.querySelectorAll(&quot;.dancers,.dancers-end&quot;).forEach(e=>e.remove())"></script>
@@ -1076,12 +1085,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </header>
 <main>
 <section class="opening gutter" aria-label="Hideaway 100">
- <p class="what">For four minutes and&nbsp;eleven&nbsp;seconds, <em>the world becomes one&nbsp;street.</em></p>
- <p class="fact">Kiesza’s <i>Hideaway</i>, danced live on 100 streets at once. <strong>11&nbsp;April&nbsp;2027.</strong></p>
- <div class="monument" aria-label="One dance in 100 places at once." role="heading" aria-level="2">
-   <span aria-hidden="true">One dance in</span>
-   <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTcwIDUzNCIgZmlsbD0iI2UyM2QyNiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSIxMDAiPgogIDxwYXRoIGQ9Ik04IDUxNSBDNjEgNTE0IDgyIDQ5OSA5NyA0NTUgTDIyMiA4NiBDMTg4IDEwOSAxNDIgMTI3IDQ1IDE0NyBMNDggMTM0IEMxNzggMTA2IDI0OCA2OSAyOTkgOCBMMzcxIDggTDIxOSA0NjMgQzIwOCA0OTYgMjE4IDUxNSAyNzUgNTE1IEwyNzIgNTI2IEw1IDUyNiBaIi8+CiAgPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTQpIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00MzIgNTMxIEMzMjkgNTMxIDI2NyA0NTUgMjY3IDM1NCBDMjY3IDE5NSA0MTggMyA1NzUgMyBDNjc4IDMgNzQxIDgwIDc0MSAxODEgQzc0MSAzNDAgNTg5IDUzMSA0MzIgNTMxIFogTTQyMCA1MjAgQzU2MSA1MjAgNjc2IDE0IDU4NyAxNCBDNDQ2IDE0IDMzMSA1MjAgNDIwIDUyMCBaIE04MDAgNTMxIEM2OTcgNTMxIDYzNSA0NTUgNjM1IDM1NCBDNjM1IDE5NSA3ODYgMyA5NDMgMyBDMTA0NiAzIDExMDkgODAgMTEwOSAxODEgQzExMDkgMzQwIDk1NyA1MzEgODAwIDUzMSBaIE03ODggNTIwIEM5MjkgNTIwIDEwNDQgMTQgOTU1IDE0IEM4MTQgMTQgNjk5IDUyMCA3ODggNTIwIFoiLz4KPC9zdmc+Cg==" alt="" fetchpriority="high">
-   <span aria-hidden="true">places at once.</span>
+ <div class="title">
+  <h2><span>HIDEAWAY</span> <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTcwIDUzNCIgZmlsbD0iI2UyM2QyNiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSIxMDAiPgogIDxwYXRoIGQ9Ik04IDUxNSBDNjEgNTE0IDgyIDQ5OSA5NyA0NTUgTDIyMiA4NiBDMTg4IDEwOSAxNDIgMTI3IDQ1IDE0NyBMNDggMTM0IEMxNzggMTA2IDI0OCA2OSAyOTkgOCBMMzcxIDggTDIxOSA0NjMgQzIwOCA0OTYgMjE4IDUxNSAyNzUgNTE1IEwyNzIgNTI2IEw1IDUyNiBaIi8+CiAgPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTQpIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00MzIgNTMxIEMzMjkgNTMxIDI2NyA0NTUgMjY3IDM1NCBDMjY3IDE5NSA0MTggMyA1NzUgMyBDNjc4IDMgNzQxIDgwIDc0MSAxODEgQzc0MSAzNDAgNTg5IDUzMSA0MzIgNTMxIFogTTQyMCA1MjAgQzU2MSA1MjAgNjc2IDE0IDU4NyAxNCBDNDQ2IDE0IDMzMSA1MjAgNDIwIDUyMCBaIE04MDAgNTMxIEM2OTcgNTMxIDYzNSA0NTUgNjM1IDM1NCBDNjM1IDE5NSA3ODYgMyA5NDMgMyBDMTA0NiAzIDExMDkgODAgMTEwOSAxODEgQzExMDkgMzQwIDk1NyA1MzEgODAwIDUzMSBaIE03ODggNTIwIEM5MjkgNTIwIDEwNDQgMTQgOTU1IDE0IEM4MTQgMTQgNjk5IDUyMCA3ODggNTIwIFoiLz4KPC9zdmc+Cg==" alt="100" fetchpriority="high"></h2>
+  <p class="kind">A global dance initiative</p>
+  <p class="line">100 streets. One song. One moment.</p>
+  <p class="joy">A celebration of music, freedom and the joy of being human</p>
  </div>
  <div class="cinema" role="group" aria-label="Stills from Hideaway">
   <div class="plate">
@@ -1117,10 +1125,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <p class="before" id="countdown">The 13th anniversary of Hideaway</p>
   <h2 class="listening" id="why">Kiesza found her hideaway in the middle of a Brooklyn street.</h2>
   <p class="listening ask"><em>What if we could find ours on the very streets we walk every day, and the whole world became our hideaway?</em></p>
-  <p class="listeningNote"><strong>HIDEAWAY 100</strong><br>100 streets. One song. One moment.</p>
-  <p class="listeningNote joy">A celebration of music, freedom and the joy of being human.</p>
   <button type="button" class="joinButton" data-join>Join from your street</button>
  </div>
+ <p class="what">For four minutes and&nbsp;eleven&nbsp;seconds, <em>the world becomes one&nbsp;street.</em></p>
 </section>
 
 <section class="dancers" aria-label="Dancers around the world">
@@ -1195,7 +1202,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section class="faq gutter" id="faq">
  <h2>Questions</h2>
  <div class="questions">
- <details><summary>What is Hideaway 100?</summary><p>Hideaway 100 brings 100 streets around the world together to dance Kiesza’s <i>Hideaway</i> live, at the same moment, to celebrate 13 years of the song. It is an idea from her fans, proposed for 11 April 2027.</p></details>
+ <details><summary>What is Hideaway 100?</summary><p>Hideaway 100 is a global dance initiative. It brings 100 streets around the world together to dance Kiesza’s <i>Hideaway</i> live, at the same moment, to celebrate 13 years of the song. It is an idea from her fans, proposed for 11 April 2027.</p></details>
  <details><summary>What counts as one location?</summary><p>In our proposal, one distinct performance site with a live camera feed counts once, whether a single crew or several groups share it. We aim to link 100 sites.</p></details>
  <details><summary>Can my crew take part?</summary><p>Yes, we’re looking for local crews, dance schools and groups of friends. Pick a contact person and <button data-join>introduce your crew</button> to Kiesza Global. We’d like to hear where you dance and how you’d make the performance your own.</p></details>
  <details><summary>How would our crew be remembered?</summary><p>We’d like the broadcast to lead to a permanent film archive. With each crew’s permission, we’d give their full performance a place of its own, including the dancers, the choreography and the location. The archive and broadcast are part of the proposal.</p></details>
