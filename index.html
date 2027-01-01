@@ -275,7 +275,6 @@ dialog::backdrop{background:#101010aa;backdrop-filter:blur(9px)}
 @media(max-width:740px) and (min-aspect-ratio: 4/5){.cinema{height:76vw}}
 
 /* The invitation */
-.overture{max-width:100rem;margin:auto;text-align:center;padding:clamp(108px,11vw,260px) 0 clamp(110px,11.5vw,255px)}
 .credits h3{font:400 var(--unit)/1.4 Studio,Arial,sans-serif;letter-spacing:-.025em}
 #why{scroll-margin-top:6vh}
 .listening{margin:.55em 0 .57em;font:400 clamp(3.55rem,6.05vw,9.5rem)/1.015 Display,Georgia,serif;letter-spacing:-.055em}
@@ -307,7 +306,6 @@ dialog::backdrop{background:#101010aa;backdrop-filter:blur(9px)}
  .listening{font-size:6.9vw}
 }
 @media(max-width:740px){
- .overture{padding:clamp(100px,24vw,145px) 0 clamp(90px,20vw,130px)}
  .before{font-size:1rem}
  .listening{font-size:clamp(1.42rem,9.38vw,4rem);line-height:1.085;letter-spacing:-.049em;margin:1em auto}
  .listeningNote{max-width:36ch;font-size:1rem;text-wrap:pretty;padding-inline:3.5%}
@@ -331,7 +329,6 @@ dialog::backdrop{background:#101010aa;backdrop-filter:blur(9px)}
  .menu nav{font-size:8.1vh;gap:.2em;margin-bottom:.85em}
 }
 /* The live performance */
-.overture .textLink{margin-top:1.7rem}
 .before,.introLabel{font-size:clamp(1.1rem,1.5vw,2rem);letter-spacing:-.032em;line-height:1.42}
 .origin .prose h3{font-size:clamp(3rem,4.5vw,7.25rem)}
 .invitation .introLabel{max-width:37ch;text-wrap:balance}
@@ -471,7 +468,6 @@ dialog::backdrop{background:#101010aa;backdrop-filter:blur(9px)}
 
 /* Countdown */
 .overlap{-webkit-mask-image:linear-gradient(#000 42%,transparent 60%);mask-image:linear-gradient(#000 42%,transparent 60%)}
-#countdown b{font:400 2.5em/1 Display,Georgia,serif;letter-spacing:-.05em;color:var(--red);margin-right:.08em;font-variant-numeric:lining-nums}
 
 /* Copyright 2020 The DM Mono Project Authors (https://www.github.com/googlefonts/dm-mono)
 
@@ -1115,26 +1111,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 /* What it is: four words, one below the other, set like a title. The colour runs from the deep wine red to the bright red of a shop window at New Year.
    Below them what we are doing. Kiesza stands on the page itself: her shadow lies on the floor and climbs the wall behind her;
    she and the shadow are two layers that turn about the ground under her feet. --fs is the size of the words, --k the size of one unit of her picture. */
-@font-face{font-family:Title;font-weight:600;font-display:block;src:url(data:font/woff2;base64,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) format("woff2")} /* Inter Display with the letter widths, stems, heights and spacing measured from Apple's headlines: for devices without Apple's own typeface */
-.initiative{--vh:1vh;--fs:min(calc(65vw/3.584),calc(20*var(--vh)));position:relative;overflow-x:clip;padding-top:100px} /* the longest word is 3.584 of its size wide: 65% of the screen, like the wordmark on the first page */
+@font-face{font-family:Title;font-weight:600;font-display:block;src:url(data:font/woff2;base64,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) format("woff2")} /* Inter Display with the letter widths, stems, heights and spacing measured from Apple's headlines: for devices without Apple's own typeface */
+.initiative{--vh:1vh;--fs:min(calc(65vw/3.584),calc(20*var(--vh)));position:relative;overflow-x:clip;padding-top:100px}
+#why.initiative{scroll-margin-top:calc(-84px - env(safe-area-inset-top))} /* the menu leads to the very top of it */ /* the longest word is 3.584 of its size wide: 65% of the screen, like the wordmark on the first page */
 @supports(height:1svh){.initiative{--vh:1svh}}
-.initiative h2{width:fit-content;font:600 var(--fs)/1.083 -apple-system,BlinkMacSystemFont,"SF Pro Display",Title,Facts,Studio,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.003em;margin-left:-.0529em;padding-right:.05em;color:#8c0d31}
+.initiative h2{width:fit-content;font:600 var(--fs)/.92 -apple-system,BlinkMacSystemFont,"SF Pro Display",Title,Facts,Studio,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.003em;margin-left:-.0529em;padding-right:.05em;color:#8c0d31}
 @supports(background-clip:text) or (-webkit-background-clip:text){.initiative h2{background:linear-gradient(168deg,#6f0a30 6%,#8f0d33 30%,#c81d2a 62%,#f5371d 96%);-webkit-background-clip:text;background-clip:text;color:transparent}}
 .initiative .gist{font:600 clamp(1.16rem,2.9vw,1.9rem)/1.34 -apple-system,BlinkMacSystemFont,"SF Pro Display",Facts,Studio,"Helvetica Neue",Arial,sans-serif;letter-spacing:.01em;text-wrap:pretty;max-width:25em;margin-top:1.5em}
-.initiative .when{display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px;margin-top:1.2rem;font:600 clamp(.9375rem,2vw,1.2rem)/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Display",Facts,Studio,"Helvetica Neue",Arial,sans-serif;letter-spacing:.01em}
-.initiative .when strong{font-weight:600}
-.initiative .seen{display:inline-flex;align-items:center;gap:.5em;min-height:44px;color:#d2321d}
-.initiative .seen svg{width:.82em;height:.82em;fill:currentColor}
+.initiative .when{margin-top:1.2rem;font:600 clamp(.9375rem,2vw,1.2rem)/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Display",Facts,Studio,"Helvetica Neue",Arial,sans-serif;letter-spacing:.01em}
 .studio{--k:min(calc(100vw/612),calc((100*var(--vh) - 112px)/1045));--mid:50vw;--ground:calc(1045*var(--k) + 30px);position:relative;margin-inline:calc(-1*var(--g));height:calc(var(--ground) + clamp(34px,3.4vw,70px))}
 .studio img{position:absolute;max-width:none}
 .throw{left:calc(var(--mid) - 1124*var(--k));top:calc(var(--ground) - 798*var(--k));width:calc(2460*var(--k));height:calc(970*var(--k));transform-origin:45.69% 82.27%}
 .star{left:calc(var(--mid) - 404*var(--k));top:calc(var(--ground) - 1088*var(--k));width:calc(860*var(--k));height:calc(1240*var(--k));transform-origin:46.98% 87.74%}
+/* Who she is, for everyone who meets her here for the first time: under her arm on a phone, next to her hand on a wide screen */
+.who{position:absolute;z-index:1;left:var(--g);top:calc(var(--ground) - 640*var(--k));font:600 clamp(1.6rem,calc(49*var(--k)),4.4rem)/1.04 -apple-system,BlinkMacSystemFont,"SF Pro Display",Title,Facts,Studio,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.003em;color:var(--ink);white-space:nowrap}
+.who span{display:block;font-size:max(15px,.5em);line-height:1.3;letter-spacing:.008em;color:#6e6e73}
+@media(min-width:600px){.who{left:max(var(--g),calc(var(--mid) - 125*var(--k) - 3.05em))}}
 @media(min-aspect-ratio:1/1) and (min-width:900px) and (min-height:560px){
  .initiative{--fs:min(13.69vw,calc(18.21*var(--vh)));box-sizing:border-box;min-height:calc(100*var(--vh));display:flex;align-items:center;padding-block:86px 28px}
  .words{width:calc(var(--fs)*4.5)}
- .initiative h2{line-height:.97}
+ .who{left:min(calc(var(--mid) + 300*var(--k)),calc(100vw - var(--g) - 2.95em));top:calc(var(--ground) - 985*var(--k));font-size:clamp(1.7rem,min(calc(6.2*var(--vh)),3.6vw),5.4rem)}
+ .who span{font-size:max(15px,.42em)}
  .initiative .gist{font-size:clamp(1rem,min(1.4vw,calc(2.2*var(--vh))),2.1rem);line-height:1.34;margin-top:1.15em}
- .initiative .when{font-size:clamp(.9375rem,1.12vw,1.7rem);margin-top:.55em}
+ .initiative .when{font-size:clamp(.9375rem,1.12vw,1.7rem);margin-top:1.1em}
  .studio{--k:calc((100*var(--vh) - 142px)/1045);--mid:calc(var(--g) + 3.5*var(--fs) + 7vw + 121*var(--k));--ground:calc(100% - 44px);position:absolute;inset:0;margin:0;height:auto;pointer-events:none}   /* her arm reaches into the free space above the longer words */
 }
 /* While she passes she steps forward, and her shadow moves as if the lamp were walking */
@@ -1147,18 +1146,71 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @keyframes throw{from{transform:scale(.93) skewX(-8deg)}to{transform:scale(1.05) skewX(6deg)}}
 /* end of what it is */
 
+/* The song: its name in the lettering of the headline, one line, and the stills of the original video in black and white. They change every eight beats of the song,
+   and each one draws back slowly, as the camera does in the film. A tap, and the film itself runs in the same frame, in colour. */
+.song{--fs:min(calc(65vw/4.28),calc(44px + 6vw));padding-top:clamp(76px,8.6vw,170px)}
+.song h2{font:600 var(--fs)/.98 -apple-system,BlinkMacSystemFont,"SF Pro Display",Title,Facts,Studio,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.003em;margin-left:-.061em;color:#8c0d31}
+.song h2 span{color:#6e6e73;margin-left:.038em}
+.song .echo{font:600 clamp(1.16rem,2.9vw,1.9rem)/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Display",Facts,Studio,"Helvetica Neue",Arial,sans-serif;letter-spacing:.01em;color:#8c0d31;margin-top:.95em}
+.reel{position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:16/9;max-height:84vh;max-height:84svh;margin-top:clamp(26px,3vw,56px);border-radius:var(--corner,12px);background:#20201f;color:#fff;touch-action:pan-y pinch-zoom;transition:aspect-ratio .6s var(--move)}
+.shot,.shot img,.reel iframe,.reel::after{position:absolute;inset:0;display:block;width:100%;height:100%}
+.shot{opacity:0;transition:opacity 0s .6s;filter:grayscale(1) contrast(1.13) brightness(.98)}
+.shot.on{z-index:1;opacity:1;transition:opacity .6s ease}
+.shot img{object-fit:cover;object-position:50% 42%;user-select:none;-webkit-user-drag:none}
+.reel::after{content:"";z-index:2;background:linear-gradient(0deg,#0909068c,transparent 40%);pointer-events:none}
+.watch{position:absolute;z-index:3;inset:0;display:flex;align-items:flex-end;gap:14px;padding:clamp(18px,2.6vw,44px);font:600 clamp(1rem,1.5vw,1.5rem)/1.24 -apple-system,BlinkMacSystemFont,"SF Pro Display",Facts,Studio,"Helvetica Neue",Arial,sans-serif;letter-spacing:.008em}
+.watch>span:last-child{min-height:var(--ring);display:flex;flex-direction:column;justify-content:center}
+.watch small{font-size:.82em;font-weight:600;opacity:.82}
+.reel{--ring:clamp(54px,4.6vw,88px)}
+.watchIcon{display:grid;place-items:center;flex:none;width:var(--ring);height:var(--ring);border-radius:50%;background:#fff;color:var(--ink);transition:background .25s,color .25s,transform .35s var(--move)}
+.watchIcon svg{width:34%;height:34%;margin-left:6%}
+.watch:focus-visible{outline:3px solid #fff;outline-offset:-9px;border-radius:var(--corner,12px)}
+@media(hover:hover){.watch:hover .watchIcon{background:var(--red);color:#fff;transform:scale(1.05)}}
+.cues{position:absolute;z-index:4;right:clamp(14px,2.4vw,40px);bottom:calc(clamp(18px,2.6vw,44px) + var(--ring)/2 - 22px);display:flex;gap:6px}
+.cues button{position:relative;width:clamp(22px,2.6vw,48px);height:44px}
+.cues button::before,.cues button::after{content:"";position:absolute;left:0;right:0;top:21px;height:2px;border-radius:2px;background:#fff6}
+.cues button::after{background:#fff;transform:scaleX(0);transform-origin:left}
+.cues button[aria-pressed=true]::after{transform:none}
+.reelNote{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:14px;font-size:clamp(.875rem,1.1vw,1.1rem);line-height:1.4;color:var(--sub)}
+.reel.film{aspect-ratio:16/9;max-height:none;background:#000}
+.reel.film .shot,.reel.film .watch,.reel.film .cues,.reel.film::after{opacity:0;pointer-events:none;visibility:hidden}
+.reel iframe{z-index:5;border:0}
+body:has(.reel.film) .pocket{display:none} /* nothing floats on top of the film */
+.minutes{padding-top:clamp(56px,6vw,120px)}
+@media(max-width:740px){
+ .reel{--foot:70px;aspect-ratio:319/446;background:#141413}
+ .shot{bottom:var(--foot);height:auto}
+ .reel::after{background:linear-gradient(0deg,#141413 var(--foot),#14141300 calc(var(--foot) + 34px))}
+ .watch{padding:14px 16px}
+ .cues{right:16px;bottom:calc(14px + var(--ring)/2 - 22px)}
+ .cues button{width:clamp(18px,5vw,34px)}
+ .shot img{object-position:31% 50%}
+ .shot.crew img{object-position:45% 50%}
+ .shot.near img{object-position:84% 50%}
+}
+@media(max-width:350px){.cues{gap:4px}.cues button{width:13px}}
+@media(min-width:900px){
+ .songHead{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+ .song .echo{font-size:clamp(1.15rem,1.95vw,2.3rem);white-space:nowrap;margin:0 0 .55em}
+}
+@media(prefers-reduced-motion:no-preference){
+ .reel.runs .shot.on img{animation:back 3.902s linear both}
+ .reel.runs .cues button[aria-pressed=true]::after{animation:fill 3.902s linear both}
+}
+@keyframes back{from{transform:scale(1.075)}to{transform:scale(1)}}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* the menu has eight entries now and still fits on one screen */
+@media(min-width:741px){dialog.menu nav{font-size:min(4rem,7.6vh,11.4vw)}}
+@media(min-width:741px) and (max-height:760px){dialog.menu nav{font-size:min(6.5vh,11.4vw)}}
+/* end of the song */
+
 /* His line, right above the dancers */
 .what{font:400 clamp(2.8rem,5.1vw,8.2rem)/.98 Display,Georgia,serif;letter-spacing:-.055em;text-align:center;margin:0 auto;padding:clamp(30px,3.4vw,90px) 0 0}
 .what em{color:var(--red);display:block}
 
 /* The introduction */
-.overture .listening{font-size:clamp(2.8rem,5.5vw,8.8rem);line-height:1;letter-spacing:-.05em;max-width:13.5em;margin:.62em auto 0;text-wrap:balance}
-.overture .ask{max-width:14.5em;margin-top:.5em}
-.overture{padding-bottom:clamp(50px,5vw,120px)}
 @media(max-width:740px){
  .what{font-size:clamp(2.1rem,11.4vw,4.3rem);line-height:.95;padding-top:20px}
- .overture .listening{font-size:8.9vw;line-height:1.05}
- .overture{padding-bottom:44px}
 }
 /* The Hideaway 100 world map */
 #world-map,.worldView{
@@ -1434,16 +1486,32 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  </div>
 </section>
 
-<section class="initiative gutter" aria-labelledby="what">
+<section id="why" class="initiative gutter" aria-labelledby="what">
  <div class="words">
   <h2 id="what">A <br>global <br>dance <br>initiative</h2>
   <p class="gist">A worldwide celebration of Kiesza’s iconic <i>Hideaway</i>: one simultaneous live performance in 100&nbsp;places, for its 13th&nbsp;anniversary.</p>
-  <div class="when"><strong>Proposed for 11 April 2027</strong><a class="seen" href="https://www.youtube.com/watch?v=ESXgJ9-H-2U" target="_blank" rel="noopener" aria-label="Watch the original Hideaway video on YouTube"><svg aria-hidden="true"><use href="#play"/></svg>Watch the original</a></div>
+  <p class="when">Proposed for 11 April 2027</p>
  </div>
  <div class="studio">
   <img class="throw" src="kiesza-studio-shadow.webp" alt="" width="1230" height="485" decoding="async">
   <img class="star" src="kiesza-studio.webp" alt="Kiesza in her signature pose, one arm stretched out, standing alone in a bright photo studio" width="1204" height="1736" decoding="async">
+  <p class="who"><span>The artist</span> Kiesza</p>
  </div>
+</section>
+
+<section class="song gutter" id="song" aria-labelledby="songName">
+ <div class="songHead">
+  <h2 id="songName"><span>The song</span> <br>Hideaway</h2>
+  <p class="echo">One&nbsp;street. One&nbsp;take. Still&nbsp;dancing.</p>
+ </div>
+ <div class="reel" role="group" aria-label="The original video of Hideaway">
+  <picture class="shot on"><source media="(max-width:740px)" srcset="brooklyn-pavement.webp"><img src="brooklyn-wide.webp" width="1536" height="864" loading="lazy" decoding="async" alt="Black and white still: Kiesza alone on Kent Avenue in Brooklyn, one arm stretched out, her face hidden behind the other hand"></picture>
+  <picture class="shot crew" aria-hidden="true"><img src="brooklyn-crew.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Black and white still: Kiesza and her dancers in formation on the street"></picture>
+  <picture class="shot near" aria-hidden="true"><img src="brooklyn-turn.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Black and white still: Kiesza close to the camera, a dancer behind her"></picture>
+  <a class="watch" href="https://www.youtube.com/watch?v=ESXgJ9-H-2U" target="_blank" rel="noopener" draggable="false"><span class="watchIcon"><svg aria-hidden="true"><use href="#play"/></svg></span><span>Watch the original <small>Official video</small></span></a>
+  <div class="cues" role="group" aria-label="Choose a still"><button type="button" aria-label="Kiesza on the pavement" aria-pressed="true"></button><button type="button" aria-label="The group" aria-pressed="false"></button><button type="button" aria-label="Kiesza close to the camera" aria-pressed="false"></button></div>
+ </div>
+ <p class="reelNote"><span>Kiesza, <i>Hideaway</i>, 2014</span><a class="textLink" href="https://www.youtube.com/watch?v=ESXgJ9-H-2U" target="_blank" rel="noopener">Open on YouTube</a></p>
 </section>
 
 <section class="soundtrack" id="soundtrack" aria-label="Listen to Hideaway by Kiesza">
@@ -1458,13 +1526,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <button type="button" data-end-music aria-label="Stop Hideaway and close player"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
 </div>
 
-<section class="story gutter" aria-labelledby="why">
- <div class="overture">
-  <p class="before" id="countdown">The 13th anniversary of Hideaway</p>
-  <h2 class="listening" id="why">Kiesza found her hideaway in the middle of a Brooklyn street.</h2>
-  <p class="listening ask"><em>What if we could find ours on the very streets we walk every day, and the whole world became our hideaway?</em></p>
-  <button type="button" class="joinButton" data-join>Join from your street</button>
- </div>
+<section class="story gutter minutes" aria-label="Four minutes and eleven seconds">
  <p class="what">For four minutes and&nbsp;eleven&nbsp;seconds, <em>the world becomes one&nbsp;street.</em></p>
 </section>
 
@@ -1757,7 +1819,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </footer>
 <dialog class="menu" aria-label="Site menu">
  <button class="exit" data-close aria-label="Close menu"><svg aria-hidden="true"><use href="#close"/></svg></button>
- <nav aria-label="Main"><a href="#why">The movement</a><a href="#streets">The <em>streets</em></a><a href="#world-map">World map</a><a href="#join">Take part</a><a href="#gallery">Hideaway <em>gallery</em></a><a href="#archive">Performances</a><a href="#faq">Questions</a></nav>
+ <nav aria-label="Main"><a href="#why">The movement</a><a href="#song">The song</a><a href="#streets">The <em>streets</em></a><a href="#world-map">World map</a><a href="#join">Take part</a><a href="#gallery">Hideaway <em>gallery</em></a><a href="#archive">Performances</a><a href="#faq">Questions</a></nav>
  <a class="textLink" href="https://www.instagram.com/kieszaglobal/" rel="noopener" target="_blank">@kieszaglobal</a>
 </dialog>
 <dialog class="catalog" aria-labelledby="catalogTitle">
@@ -1954,16 +2016,6 @@ const films = $('#films');
 $('[data-poster-copy]').poster=$('video[data-loop]').poster;
 all('[data-project-poster]').forEach(el=>{el.href=$('#projectPoster').href});
 
-// Days to 11 April 2027 on the visitor's own calendar.
-(()=>{
-  const now=new Date(), line=$('#countdown');
-  const days=Math.round((Date.UTC(2027,3,11)-Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
-  if(days<0)return;
-  if(days===0){line.textContent='Hideaway turns 13 today';return}
-  const number=document.createElement('b');
-  number.textContent=days;
-  line.replaceChildren(number,(days===1?' day':' days')+' until Hideaway turns 13');
-})();
 const motionButton = $('[data-motion]');
 const loops = all('video[data-loop]');
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -2665,5 +2717,60 @@ $('[data-copy]').addEventListener('click',async()=>{
   box.addEventListener('close',()=>{start=null;photo.removeAttribute('src')});
 })();
 
+</script>
+<script>
+// The song: the stills change by themselves while they are on the screen; a tap plays the original video in the same frame.
+(()=>{
+  const reel=document.querySelector('.reel'), shots=[...reel.querySelectorAll('.shot')], cues=[...reel.querySelectorAll('.cues button')], watch=reel.querySelector('.watch');
+  const song=document.querySelector('.soundtrack audio'), calm=matchMedia('(prefers-reduced-motion:reduce)');
+  let at=0, timer=0, near=false, held=false, film=null, from=null;
+  function show(n){
+    at=(n+shots.length)%shots.length;
+    shots.forEach((s,i)=>{s.classList.toggle('on',i===at);s.setAttribute('aria-hidden',String(i!==at))});
+    cues.forEach((c,i)=>c.setAttribute('aria-pressed',String(i===at)));
+  }
+  function run(){
+    clearInterval(timer);
+    const go=near && !held && !film && !calm.matches && !document.hidden && !document.querySelector('dialog[open]');
+    reel.classList.toggle('runs',go);
+    if(go)timer=setInterval(()=>show(at+1),3902);           // eight beats at 123 beats a minute
+  }
+  const choose=n=>{held=true;show(n);run()};
+  cues.forEach((c,i)=>c.addEventListener('click',()=>choose(i)));
+  new IntersectionObserver(([e])=>{near=e.isIntersecting;run()},{threshold:.25}).observe(reel);
+  document.addEventListener('visibilitychange',run);
+  calm.addEventListener('change',run);
+  new MutationObserver(run).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+  // a sideways swipe changes the still and is not a tap
+  let swiped=false;
+  reel.addEventListener('pointerdown',e=>{swiped=false;from=e.isPrimary?[e.clientX,e.clientY]:null});
+  reel.addEventListener('pointercancel',()=>{from=null});
+  reel.addEventListener('pointerup',e=>{
+    if(!from||!e.isPrimary)return;
+    const dx=e.clientX-from[0],dy=e.clientY-from[1];from=null;
+    if(Math.abs(dx)>42&&Math.abs(dx)>1.4*Math.abs(dy)){swiped=true;choose(at+(dx<0?1:-1))}
+  });
+  function stop(){
+    if(!film)return;
+    film.remove();film=null;
+    reel.classList.remove('film');run();
+  }
+  watch.addEventListener('click',e=>{
+    if(swiped){e.preventDefault();swiped=false;return}
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;   // a new tab, if that is what somebody wants
+    e.preventDefault();
+    song?.pause();
+    film=document.createElement('iframe');
+    film.src='https://www.youtube-nocookie.com/embed/ESXgJ9-H-2U?autoplay=1&playsinline=1&rel=0';
+    film.title='Kiesza, Hideaway, official video';
+    film.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+    film.allowFullscreen=true;
+    film.referrerPolicy='strict-origin-when-cross-origin';
+    reel.append(film);reel.classList.add('film');run();
+    film.focus({preventScroll:true});
+  });
+  // only one thing plays with sound: the song or a clip sends the film back to the stills
+  document.addEventListener('play',e=>{if(!e.target.muted)stop()},true);
+})();
 </script>
 </body></html>
