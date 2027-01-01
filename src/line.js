@@ -6,7 +6,7 @@ import { add, setBeat, BPS, beatAt } from './stage.js';
 import { person } from './row.js';
 import { HOURS } from './cities.js';
 // ── One line round the world ───────────────────────────────────────────
-// She is painted in the pose of the photograph above, friends join her in Brooklyn, and the camera follows her: one red line, a hundred people,
+// She is painted in the pose of the opening photograph, friends join her in Brooklyn, and the camera follows her: one red line, a hundred people,
 // every one of them at their own hour of the same moment. West from Brooklyn, through sunrise, the night, sunset and home. It never cuts and never ends.
 
 // Her pose in the photograph, read off the 1280×720 still, in body heights from where her feet are.
@@ -105,8 +105,8 @@ export function line(box, calm) {
   // For anyone who asks for less motion, everyone holds the pose. The line can still be pulled along.
   if (calm) { redraw = () => paint(99, 26.3, 9); redraw(); }
   else {
-    // It begins when the picture is well in view, not before.
-    new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { go = true; io.disconnect(); } }, { rootMargin: '0px 0px -35% 0px' }).observe(box);
+    // It begins when the picture is well in view, down to her feet, not before.
+    new IntersectionObserver((es, io) => { if (es.some(e => e.intersectionRatio > .6)) { go = true; io.disconnect(); } }, { threshold: [.62, .8] }).observe(box);
     scene = add(box, { lead: true, soften() { D *= .75; c.width = W * D; c.height = V * D; }, draw(beat, ms) { if (!go) return; if (!born) { born = ms; setBeat(11 - T.alive * BPS, ms); beat = beatAt(ms); } const dt = Math.min(.05, (ms - lastMs) / 1000 || .016); lastMs = ms; paint((ms - born) / 1000, beat, dt); } });
     const pot = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d'); let i = 0; const ready = () => { const p = L.people[i++]; if (!p) return; person(pot, D, p.who, 0, 0, cam.H, 3); setTimeout(ready, 45); }; setTimeout(ready, 1400);   // everyone's paint, mixed ahead of time
   }

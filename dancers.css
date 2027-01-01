@@ -1,5 +1,5 @@
-/* The dancers on hideaway100.com: the line under the opening photograph, and the last row above the footer. */
-.dancers{--v:clamp(300px,68vh,820px);position:relative;height:var(--v);margin-top:clamp(28px,3.2vw,64px);overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+/* The dancers on hideaway100.com: the line after the introduction, and the last row above the footer. */
+.dancers{--v:clamp(300px,68vh,820px);position:relative;height:var(--v);margin-bottom:clamp(116px,11.5vw,255px);overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
 @supports (height:1svh){.dancers{--v:clamp(300px,68svh,820px)}}
 @media (min-aspect-ratio:1/1){.dancers{--v:max(min(100vh,430px),min(76vh,820px))}@supports (height:1svh){.dancers{--v:max(min(100svh,430px),min(76svh,820px))}}}
 .dancers.pulled{cursor:grabbing}
@@ -23,4 +23,5 @@
 .dancers-end{--v:clamp(290px,31vw,500px);position:relative;z-index:1;height:var(--v);margin-bottom:calc(var(--v)*-.042);pointer-events:none}
 .dancers-end canvas{display:block;width:100%;height:100%}
 @media (min-width:760px) and (min-height:580px){.dancers .names span{top:calc(var(--y) + 20px)}.dancers .names .far{top:calc(var(--y) + 44px)}}
+@media (max-width:740px){.dancers{margin-bottom:clamp(90px,20vw,130px)}}
 @media (scripting:none){.dancers,.dancers-end{display:none}}

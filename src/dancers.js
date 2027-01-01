@@ -1,5 +1,5 @@
 /*! The dancing is traced from recordings of real dancers. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. */
-// The two places people dance on hideaway100.com: the line under the opening photograph, and the last row above the footer.
+// The two places people dance on hideaway100.com: the line after the introduction, and the last row above the footer.
 // ../dancers.js is built from this file. After a change here, run this from the top folder:
 //   npx esbuild@0.28.2 src/dancers.js --bundle --minify --format=esm --target=es2020,safari15 --define:TEST=false --outfile=dancers.js
 import { line } from './line.js';
