@@ -1142,6 +1142,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  .overture .listening{font-size:8.9vw;line-height:1.05}
  .overture{padding-bottom:44px}
 }
+/* The studio: the page itself is the white room, and Kiesza stands on it. Her shadow lies on the floor and climbs the wall behind her.
+   She and the shadow are two layers that turn about the ground under her feet. --k is the size of one unit of her picture. */
+.studio{--vh:1vh;--k:min(calc(100vw/612),calc((100*var(--vh) - 112px)/1045));--mid:50%;--ground:calc(1045*var(--k) + 30px);position:relative;overflow-x:clip;height:calc(var(--ground) + clamp(34px,3.4vw,70px));margin-top:clamp(30px,5vw,80px)}
+@supports(height:1svh){.studio{--vh:1svh}}
+.studio img{position:absolute;max-width:none}
+.throw{left:calc(var(--mid) - 1124*var(--k));top:calc(var(--ground) - 798*var(--k));width:calc(2460*var(--k));height:calc(970*var(--k));transform-origin:45.69% 82.27%}
+.star{left:calc(var(--mid) - 404*var(--k));top:calc(var(--ground) - 1088*var(--k));width:calc(860*var(--k));height:calc(1240*var(--k));transform-origin:46.98% 87.74%}
+@media(min-width:900px){.studio{--mid:45%}}
+/* While she passes she steps forward, and her shadow moves as if the lamp were walking */
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+ .studio{view-timeline:--studio}
+ .throw,.star{animation:star linear both;animation-timeline:--studio}
+ .throw{animation-name:throw}
+}}
+@keyframes star{from{transform:scale(.93)}to{transform:scale(1.05)}}
+@keyframes throw{from{transform:scale(.93) skewX(-8deg)}to{transform:scale(1.05) skewX(6deg)}}
+/* end of the studio */
+
 /* The Hideaway 100 world map */
 #world-map,.worldView{
  --map-font:-apple-system,BlinkMacSystemFont,"SF Pro Display",Facts,Studio,"Helvetica Neue",Arial,sans-serif;
@@ -1384,6 +1402,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  </div>
 </dialog>
 
+<section class="studio" aria-label="Kiesza">
+ <img class="throw" src="kiesza-studio-shadow.webp" alt="" width="1230" height="485" loading="lazy" decoding="async">
+ <img class="star" src="kiesza-studio.webp" alt="Kiesza in her signature pose, one arm stretched out, standing alone in a bright photo studio" width="1204" height="1736" loading="lazy" decoding="async">
+</section>
+
 <section class="invitation gutter" aria-labelledby="legacy">
   <p class="introLabel" id="join">An invitation to crews, choreographers and local organisers</p>
   <h2 id="legacy">Put your street<br>in <em>dance history.</em></h2>
@@ -1538,6 +1561,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <p>Kiesza, Ljuba Castot and Rami Samir Afuni directed the video. Ljuba Castot choreographed the dance, with additional locking choreography by Valerie MsVee Ho.</p>
  <p>Blayre Ellestad filmed, edited and graded the video. James Clarke assisted on camera. Lokal Legend Records produced the film with help from volunteers in New York City.</p>
  <p>Additional appearances by Max Rhyser and Josh Pillbox. Makeup by Swain.</p>
+ <h3>The studio picture</h3>
+ <p>A fan montage made from a behind-the-scenes photo. The white studio and her shadow were added. The part of her arm that was hidden behind a camera was completed with AI.</p>
  <h3>How it began</h3>
  <p>Kiesza trained in ballet before trying street dance for the first time with <i>Hideaway</i>. She brought friends together to perform it in one take. In her account of the shoot, almost everyone around her doubted they could pull it off.</p>
  <p>The first two dancers in the film came from Bahia, Brazil. Leandro began capoeira at ten. Janete studied Afro-Brazilian dance and ballet.</p>
