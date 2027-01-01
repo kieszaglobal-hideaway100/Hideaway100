@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fafaf8">
 <title>Hideaway 100 — Kiesza Global</title>
-<meta name="description" content="An invitation from Kiesza’s fans to dance to her song Hideaway on your own street, at the same moment as 99 other streets around the world. 11 April 2027.">
+<meta name="description" content="One day, the whole world will step outside and dance. Kiesza’s Hideaway, on 100 streets at once. 11 April 2027. An invitation from her fans.">
 <meta property="og:title" content="Hideaway 100 — Kiesza Global">
-<meta property="og:description" content="An invitation from Kiesza’s fans to dance to her song Hideaway on your own street, at the same moment as 99 other streets around the world. 11 April 2027.">
+<meta property="og:description" content="One day, the whole world will step outside and dance. Kiesza’s Hideaway, on 100 streets at once. 11 April 2027. An invitation from her fans.">
 <meta property="og:url" content="https://hideaway100.com/">
 <meta property="og:image" content="https://hideaway100.com/Hideaway_100_Story.jpg">
 <meta property="og:image:width" content="1080">
@@ -1038,9 +1038,10 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  */
 
-/* What it is, in one sentence, before anything else */
-.what{font:400 clamp(1.9rem,2.75vw,4.3rem)/1.08 Display,Georgia,serif;letter-spacing:-.045em;text-align:center;text-wrap:balance;max-width:29em;margin:clamp(26px,2.6vw,76px) auto clamp(20px,2vw,56px);font-variant-numeric:lining-nums}
+/* The first words, and the one fact under them */
+.what{font:400 clamp(2.8rem,4.35vw,7rem)/.98 Display,Georgia,serif;letter-spacing:-.055em;text-align:center;text-wrap:balance;max-width:19em;margin:clamp(24px,2.3vw,70px) auto clamp(18px,1.7vw,50px);font-variant-numeric:lining-nums}
 .what em{color:var(--red);white-space:nowrap}
+.fact{display:none}
 
 /* The introduction */
 .overture .listening{font-size:clamp(2.8rem,5.5vw,8.8rem);line-height:1;letter-spacing:-.05em;max-width:13.5em;margin:.62em auto 0;text-wrap:balance}
@@ -1049,7 +1050,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .overture{padding-bottom:clamp(44px,4vw,92px)}
 .overture .listeningNote strong{font-weight:700;letter-spacing:-.01em}
 @media(max-width:740px){
- .what{font-size:clamp(1.4rem,7.3vw,2.5rem);line-height:1.07;margin:clamp(20px,3.4svh,38px) auto 1.1rem;max-width:14em}
+ .what{font-size:clamp(2.3rem,12.5vw,4.4rem);line-height:.94;margin:clamp(18px,3svh,34px) auto 0;max-width:7.4em}
+ .what em{display:block}
+ .fact{display:block;text-align:center;font-size:clamp(.86rem,4.15vw,1.125rem);line-height:1.4;white-space:nowrap;margin:.8rem auto .95rem}
  .monument:before{content:none}
  .cinema{height:clamp(84vw,46svh,117vw)}
  .overture .listening{font-size:8.9vw;line-height:1.05}
@@ -1073,7 +1076,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </header>
 <main>
 <section class="opening gutter" aria-label="Hideaway 100">
- <p class="what">An invitation from Kiesza’s fans to dance to her song <i>Hideaway</i> on your own street, at the same moment as 99 other streets around the world. <em>11&nbsp;April&nbsp;2027.</em></p>
+ <p class="what">One day, the whole world will step outside and&nbsp;dance. <em>11&nbsp;April&nbsp;2027.</em></p>
+ <p class="fact">Kiesza’s <i>Hideaway</i>, on 100 streets at once.</p>
  <div class="monument" aria-label="One dance in 100 places at once." role="heading" aria-level="2">
    <span aria-hidden="true">One dance in</span>
    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTcwIDUzNCIgZmlsbD0iI2UyM2QyNiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSIxMDAiPgogIDxwYXRoIGQ9Ik04IDUxNSBDNjEgNTE0IDgyIDQ5OSA5NyA0NTUgTDIyMiA4NiBDMTg4IDEwOSAxNDIgMTI3IDQ1IDE0NyBMNDggMTM0IEMxNzggMTA2IDI0OCA2OSAyOTkgOCBMMzcxIDggTDIxOSA0NjMgQzIwOCA0OTYgMjE4IDUxNSAyNzUgNTE1IEwyNzIgNTI2IEw1IDUyNiBaIi8+CiAgPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTQpIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik00MzIgNTMxIEMzMjkgNTMxIDI2NyA0NTUgMjY3IDM1NCBDMjY3IDE5NSA0MTggMyA1NzUgMyBDNjc4IDMgNzQxIDgwIDc0MSAxODEgQzc0MSAzNDAgNTg5IDUzMSA0MzIgNTMxIFogTTQyMCA1MjAgQzU2MSA1MjAgNjc2IDE0IDU4NyAxNCBDNDQ2IDE0IDMzMSA1MjAgNDIwIDUyMCBaIE04MDAgNTMxIEM2OTcgNTMxIDYzNSA0NTUgNjM1IDM1NCBDNjM1IDE5NSA3ODYgMyA5NDMgMyBDMTA0NiAzIDExMDkgODAgMTEwOSAxODEgQzExMDkgMzQwIDk1NyA1MzEgODAwIDUzMSBaIE03ODggNTIwIEM5MjkgNTIwIDEwNDQgMTQgOTU1IDE0IEM4MTQgMTQgNjk5IDUyMCA3ODggNTIwIFoiLz4KPC9zdmc+Cg==" alt="" fetchpriority="high">
