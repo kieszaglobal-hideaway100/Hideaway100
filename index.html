@@ -1037,7 +1037,9 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  */
-</style></head>
+</style><link rel="stylesheet" href="dancers.css">
+<script type="module" src="dancers.js" onerror="document.querySelectorAll(&quot;.dancers,.dancers-end&quot;).forEach(e=>e.remove())"></script>
+</head>
 <body>
 <svg class="symbols" width="0" height="0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="close" viewBox="0 0 24 24"><path d="M3 3l18 18M21 3 3 21" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
@@ -1086,6 +1088,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
  </div>
  <div class="caption"><span>Kiesza · <i>Hideaway</i>, 2014</span><span>Proposed for 11 April 2027</span></div>
+</section>
+
+<section class="dancers" aria-label="Dancers around the world">
+ <canvas class="sky" aria-hidden="true"></canvas><i class="grain" aria-hidden="true"></i>
+ <div class="marks" aria-hidden="true"></div>
+ <canvas class="people" role="img" aria-label="Painted dancers on one red line. Kiesza begins in her pose from the film, friends join her, and she dances on sideways past a hundred people in a hundred cities, through sunrise, night and sunset."></canvas>
+ <div class="names" aria-hidden="true"></div>
+ <button class="halt" type="button" aria-label="Pause the dancers"></button>
 </section>
 
 <section class="story gutter" aria-labelledby="why">
@@ -1172,6 +1182,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  </div>
 </section>
 </main>
+<div class="dancers-end"><canvas role="img" aria-label="A last row of painted dancers, all dancing together."></canvas></div>
 <footer class="gutter">
  <div class="footTop">
  <a class="wordmark" href="#home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0yNyAtMjMgNTQgNDYiPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UyMzkyMSIgc3Ryb2tlLXdpZHRoPSIyLjM1IiB0cmFuc2Zvcm09InJvdGF0ZSgtMjcpIj4KPGVsbGlwc2Ugcng9IjIyIiByeT0iMTUuNiIvPjxlbGxpcHNlIHJ4PSIyMiIgcnk9IjEwLjMiLz48ZWxsaXBzZSByeD0iMjIiIHJ5PSI0LjE1Ii8+CjwvZz48L3N2Zz4K" alt="">Kiesza Global</a>
