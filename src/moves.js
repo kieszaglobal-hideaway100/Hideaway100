@@ -1,21 +1,30 @@
 import { NAMES, DATA } from './moves.data.js';
+import { STEPS } from './steps.data.js';
 // ── How people move ────────────────────────────────────────────────────
 // Every phrase was danced by a real person wearing motion sensors, then traced here: eight beats, eight samples to a beat.
 // A pose is nineteen directions (one per bone) and where the hips are, so any two can be mixed without bending a limb out of shape.
-const N = 64, BONES = 19, F = BONES * 3, SIZE = F + 3, raw = Uint8Array.from(atob(DATA), c => c.charCodeAt(0));
+const N = 64, BONES = 19, F = BONES * 3, SIZE = F + 3;
 export const names = NAMES, id = n => NAMES.indexOf(n);
-const PER = N * (F + 6), phrases = NAMES.map((_, m) => {
-  const out = new Float32Array(N * SIZE), at = m * PER; let p = at;
-  for (let c = 0; c < F; c++) { let v = 0; for (let i = 0; i < N; i++) { v = (v + raw[p++]) & 255; out[i * SIZE + c] = (v > 127 ? v - 256 : v) / 127; } }
-  for (let c = 0; c < 3; c++) { let v = 0; for (let i = 0; i < N; i++) { v = (v + raw[p++] + raw[p++] * 256) & 65535; out[i * SIZE + F + c] = (v > 32767 ? v - 65536 : v) / 8192; } }
+// Numbers are stored as the change since the moment before.
+const unpack = (raw, count, n) => Array.from({ length: count }, (_, m) => {
+  const out = new Float32Array(n * SIZE); let p = m * n * (F + 6);
+  for (let c = 0; c < F; c++) { let v = 0; for (let i = 0; i < n; i++) { v = (v + raw[p++]) & 255; out[i * SIZE + c] = (v > 127 ? v - 256 : v) / 127; } }
+  for (let c = 0; c < 3; c++) { let v = 0; for (let i = 0; i < n; i++) { v = (v + raw[p++] + raw[p++] * 256) & 65535; out[i * SIZE + F + c] = (v > 32767 ? v - 65536 : v) / 8192; } }
   return out;
-});
+}), bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), phrases = unpack(bytes(DATA), NAMES.length, N), strides = unpack(bytes(STEPS), 6, 80);
 export const pose = () => new Float32Array(SIZE);
 const norm = p => { for (let i = 0; i < F; i += 3) { const l = Math.hypot(p[i], p[i + 1], p[i + 2]) || 1; p[i] /= l; p[i + 1] /= l; p[i + 2] /= l; } return p; };
 export function sample(m, beat, out) {
   const A = phrases[m], t = ((beat / 8) % 1 + 1) % 1 * N, i = Math.floor(t), u = t - i, a = ((i + N - 1) % N) * SIZE, b = (i % N) * SIZE, c = ((i + 1) % N) * SIZE, d = ((i + 2) % N) * SIZE;
   const u2 = u * u, u3 = u2 * u, w0 = -.5 * u3 + u2 - .5 * u, w1 = 1.5 * u3 - 2.5 * u2 + 1, w2 = -1.5 * u3 + 2 * u2 + .5 * u, w3 = .5 * u3 - .5 * u2;
   for (let k = 0; k < SIZE; k++) out[k] = A[a + k] * w0 + A[b + k] * w1 + A[c + k] * w2 + A[d + k] * w3; return norm(out);
+}
+// Her way across the ground: eight beats of real travel, with a beat to spare at either end (`u` runs from -1 to 9).
+export const reach = strides.map(s => s[72 * SIZE + F]);
+export const strideX = (k, u) => { const t = Math.max(0, Math.min(78.999, (u + 1) * 8)), i = t | 0; return strides[k][i * SIZE + F] + (strides[k][(i + 1) * SIZE + F] - strides[k][i * SIZE + F]) * (t - i); };
+export function stride(k, u, out) {
+  const A = strides[k], t = Math.max(0, Math.min(78.999, (u + 1) * 8)), i = t | 0, v = t - i, a = Math.max(0, i - 1) * SIZE, b = i * SIZE, c = (i + 1) * SIZE, d = Math.min(79, i + 2) * SIZE, v2 = v * v, v3 = v2 * v, w0 = -.5 * v3 + v2 - .5 * v, w1 = 1.5 * v3 - 2.5 * v2 + 1, w2 = -1.5 * v3 + 2 * v2 + .5 * v, w3 = .5 * v3 - .5 * v2;
+  for (let q = 0; q < SIZE; q++) out[q] = A[a + q] * w0 + A[b + q] * w1 + A[c + q] * w2 + A[d + q] * w3; return norm(out);
 }
 // Which way a body faces, and turning it.
 export const facing = p => Math.atan2(p[2] + p[20], p[0] + p[18]);

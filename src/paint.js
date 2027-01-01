@@ -63,4 +63,11 @@ export function dab(g, s, D, X, Y, ax, ay, bx, by, w, over) {
 // The line itself is pulled in one stroke, however wide the page is.
 const pulled = new Map();
 export function oneLine(w, h, color = '#e5210f', v = 0) { const k = `${w | 0}/${h | 0}/${color}/${v}`; let s = pulled.get(k); if (!s) { if (pulled.size > 24) pulled.clear(); pulled.set(k, s = stroke(w | 0, Math.max(3, h), color, 91 + v * 7, { dry: .004, head: .002, gaps: 3, grain: .1 })); } return s; }
+// A length of the line that joins onto itself, so it can run for ever.
+const tiles = new Map();
+export function lineTile(h, color = '#e5210f') {
+  h = Math.max(4, Math.round(h)); let c = tiles.get(h); if (c) return c; const L = 1400, r = rand(77), base = rgb(color); c = surface(L, h + 6); const g = c.getContext('2d'), both = (x, l, y, w) => { for (const o of [0, -L]) { g.beginPath(); g.lineWidth = w; g.moveTo(x + o, y); g.lineTo(x + l + o, y); g.stroke(); } };
+  g.fillStyle = color; g.fillRect(0, 3, L, h); for (let i = 0; i < h * 2; i++) { const k = 1 + (r() - .5) * .22; g.strokeStyle = `rgba(${base.map(q => clamp(k > 1 ? q + (255 - q) * (k - 1) : q * k, 0, 255) | 0)},${.3 + r() * .5})`; both(r() * L, 180 + r() * 900, 3 + r() * h, .7 + r() * h * .12); }
+  g.globalCompositeOperation = 'destination-out'; g.strokeStyle = '#000'; for (let i = 0; i < 60; i++) both(r() * L, 60 + r() * 340, r() < .5 ? 3 : 3 + h, .3 + r() * .9); c.h = h; tiles.set(h, c); return c;
+}
 export const shelfSize = () => { let n = 0, px = 0; for (const c of shelf.values()) { n++; px += c.width * c.height; } return [n, Math.round(px * 4 / 1048576)]; };

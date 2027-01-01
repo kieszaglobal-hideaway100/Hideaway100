@@ -10,9 +10,10 @@ The website at hideaway100.com. Everything on `main` goes live by itself.
 
 In `src/`:
 
-- `hero.js`: the opening. `day.js`: the line of a hundred, built from the list in `index.html`. `row.js`: the last row.
+- `take.js`: the first screen, one shot that never cuts. The photograph, the paint, the friends who join in Brooklyn, and then west round the world, built from the list in `index.html`. It moves sideways by itself and can be pulled along with a finger.
+- `row.js`: the last row of dancers.
 - `people.js`: who dances, and when. Eight beats your own way, eight beats together.
-- `moves.js` and `moves.data.js`: the dancing. `looks.js`: clothes, hair and skin tones.
+- `moves.js`, `moves.data.js` and `steps.data.js`: the dancing, and her steps across the ground. `looks.js`: clothes, hair and skin tones.
 - `figure.js` and `paint.js`: the bodies and the brush.
 - `stage.js`: one beat for the whole page, 123 a minute.
 

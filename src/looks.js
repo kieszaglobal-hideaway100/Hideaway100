@@ -12,7 +12,7 @@ export const looks = [
   { skin: S.umber, top: C.pink, sleeves: 0, legs: C.cobalt, shoe: C.sun, hair: H.ink, style: 'afro', move: 'low' },
   { skin: S.umber, top: C.milk, sleeves: .6, sleeve: C.milk, legs: C.leaf, wide: 1, shoe: C.red, hair: H.bark, style: 'braids', move: 'stomp' },
   { skin: S.amber, top: C.red, stripe: C.milk, sleeves: 1.9, sleeve: C.red, legs: C.navy, shoe: C.slate, hair: H.ink, style: 'hat', move: 'clap' },
-  { skin: S.honey, top: C.mint, sleeves: 1.9, sleeve: C.mint, legs: C.lilac, skirt: 1.86, skirt2: C.violet, cut: 0, shoe: C.navy, hair: C.violet, style: 'scarf', move: 'sway' },
+  { skin: S.honey, top: C.mint, sleeves: 1.9, sleeve: C.mint, legs: C.lilac, skirt: 1.86, skirt2: C.violet, cut: 2, shoe: C.navy, hair: C.violet, style: 'scarf', move: 'sway' },
   { skin: S.cocoa, top: C.cobalt, sleeves: .6, sleeve: C.cobalt, legs: C.clay, shoe: C.milk, hair: H.ink, style: 'bald', beard: H.ink, big: 1.16, move: 'twostep' },
   { skin: S.sand, top: C.sky, sleeves: .55, sleeve: C.sky, legs: C.sun, cut: .9, shoe: C.red, hair: H.bark, style: 'crop', size: .66, move: 'jump' },
   { skin: S.amber, top: C.leaf, sleeves: .6, sleeve: C.leaf, legs: C.navy, shoe: C.orange, hair: H.ink, style: 'long', wheels: 1, chair: C.red, move: 'sway' },

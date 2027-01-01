@@ -50,9 +50,12 @@ export function paintDancer(g, look, J, H, D, X, Y, r = 1, sway = 0) {
     if (look.braces) for (const s of [-1, 1]) bar(look.braces, 'thin', on2(.03, s * .6), on2(.99, front ? s * .56 : -s * .5), .021, .003, .3);
     if (look.sash) bar(look.sash, 'thin', J.sl, [P[0] - hh[0], P[1] - hh[1]], .034, .01, .3);
   };
+  // Cloth hangs from the knee. A knee that comes up carries its side of the skirt with it.
   const skirt = () => {
-    const k = look.skirt - 1, l = at(J.kl, J.al, k), q = at(J.kr, J.ar, k), a = l[0] < q[0] ? l : q, b = a === l ? q : l, lo = Math.max(.045, Math.min(a[1], b[1]) - .015), x0 = Math.min(a[0], P[0] - .09) - .05 - sway * .05, x1 = Math.max(b[0], P[0] + .09) + .05 - sway * .05; let xa = x0, xb = x1; for (const n of [J.kl, J.kr]) { const t = clamp((P[1] - n[1]) / Math.max(.05, P[1] - lo), .3, 1); xb = Math.max(xb, P[0] + .07 + (n[0] + .035 - P[0] - .07) / t); xa = Math.min(xa, P[0] - .07 + (n[0] - .035 - P[0] + .07) / t); }
-    for (const i of [0, 4, 1, 3, 2]) { const t = i / 4; bar(i % 2 ? look.skirt2 || look.legs : look.legs, 'hem', on2(.14, (t - .5) * 1.5), [mix(xa, xb, t), lo + Math.abs(t - .5) * .07], (xb - xa) * .27, 0, .25, i); }
+    const k = look.skirt - 1, sx = sway * .05, ends = [[J.kl, J.al], [J.kr, J.ar]].map(([n, a]) => [n[0] + clamp((a[0] - n[0]) * k, -.07, .07), Math.max(.045, n[1] - .255 * k), n]).sort((a, b) => a[0] - b[0]), [l, q] = ends, u = clamp((q[0] - l[0]) / .12), m = (l[1] + q[1]) / 2;
+    const xa = Math.min(l[0] - .064, P[0] - .13) - sx, xb = Math.max(q[0] + .064, P[0] + .13) - sx, ya = mix(m, l[1], u), yb = mix(m, q[1], u), ink = i => i % 2 ? look.skirt2 || look.legs : look.legs;
+    for (const [e, out, x, y] of [[l, -1, xa, ya], [q, 1, xb, yb]]) { const up = clamp((e[2][1] - .34) / .1) * u; if (up > 0) for (const f of [.95, .5]) bar(ink(f > .9 ? 0 : 1), 'hem', on2(.14, out * .7), [mix(x, e[2][0] + out * .035, f * up), mix(y, e[2][1] + .01, f * up)], .105, 0, .1, f > .9 ? 1 : 3); }
+    for (const i of [0, 4, 1, 3, 2]) { const t = i / 4; bar(ink(i), 'hem', on2(.14, (t - .5) * 1.5), [mix(xa, xb, t), mix(ya, yb, t) - .015 + Math.abs(t - .5) * .07], (xb - xa) * .27, 0, .25, i); }
     if (look.belt) bar(look.belt, 'block', on2(.12, -.95), on2(.12, .95), .034, 0, .1);
   };
 

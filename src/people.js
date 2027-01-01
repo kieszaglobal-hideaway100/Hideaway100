@@ -15,14 +15,16 @@ export function dancer(i, r, night = false) {
   const k = Math.floor(r() * pool.length), n = pool.length; return { look, set: [0, 1, 2, 3].map(q => id(pool[(k + q * 3 + (q > 1 ? 1 : 0)) % n])), phase: Math.floor(r() * 8), flip: r() < .5, yaw: look.wheels ? .1 : (r() - .5) * .8, size: (look.size || 1) * mix(.94, 1.03, r()), off: (r() - .5) * .1 };
 }
 const A = pose(), B = pose(), J = newJoints(), JA = newJoints(), JB = newJoints(), lowest = j => Math.min(j.bl[1], j.br[1], j.al[1] - .042, j.ar[1] - .042);
+// Halfway between two poses. Someone with their back to us turns round on the way, always the same way round, and feet stay on the line.
+export function meld(a, b, w, yaw, who, out) {
+  const floor = lowest(joints(a, 0, JA)) * (1 - w) + lowest(joints(b, 0, JB)) * w, fa = facing(a), fb = facing(b), c = who.spin ?? 0, d = c + Math.atan2(Math.sin(fb - fa - c), Math.cos(fb - fa - c)), mid = fa + d * w, xa = a[F], xb = b[F]; who.spin = d;
+  a[F] = b[F] = 0; turn(a, fa - mid); turn(b, fb - mid); a[F] += xa; b[F] += xb; blend(a, b, w); joints(a, yaw, out); const up = floor - lowest(out); for (const k in out) if (k !== 'face') out[k][1] += up; return out;
+}
 export function act(p, beat, out = J) {
-  const q = ((beat - 4) % 16 + 16) % 16 + 4, w = smooth(q, 7.5, 8.45) * (1 - smooth(q, 15.45, 16.4)), round = Math.floor((beat + 4) / 16), own = p.set[((round % p.set.length) + p.set.length) % p.set.length];
+  const q = ((beat - 4) % 16 + 16) % 16 + 4, w = smooth(q, 7.5, 8.45) * (1 - smooth(q, 15.45, 16.4)), round = Math.floor((beat + 4) / 16), own = p.set[((round % p.set.length) + p.set.length) % p.set.length], seat = P => { if (p.look.wheels) { P[0] = 1; P[1] = P[2] = 0; P[F] = 0; P[F + 1] = .385; P[F + 2] = 0; } return P; };
   if (w < 1) { sample(own, beat + p.phase, A); if (p.flip) mirror(A); } if (w > 0) sample(0, beat + p.off, B);
-  const P = w >= 1 ? B : A, between = w > 0 && w < 1 && !p.look.wheels; let floor = 0; if (between) floor = lowest(joints(A, 0, JA)) * (1 - w) + lowest(joints(B, 0, JB)) * w; 
-  if (w > 0 && w < 1) {                          // someone with their back to us turns round on the way, always the same way round
-    const a = facing(A), b = facing(B), near = (v, c) => c + Math.atan2(Math.sin(v - c), Math.cos(v - c)), d = near(b - a, p.spin ?? 0); p.spin = d; const mid = a + d * w; turn(A, a - mid); turn(B, b - mid); blend(A, B, w);
-  } else p.spin = null; if (p.look.wheels) { P[0] = 1; P[1] = P[2] = 0; P[F] = 0; P[F + 1] = .385; P[F + 2] = 0; }
-  joints(P, p.yaw, out); if (between) { const d = floor - lowest(out); for (const k in out) if (k !== 'face') out[k][1] += d; } return out;   // feet stay on the line while the body changes its mind
+  if (w > 0 && w < 1) return p.look.wheels ? joints(seat(blend(A, B, w)), p.yaw, out) : meld(A, B, w, p.yaw, p, out);
+  p.spin = null; return joints(seat(w ? B : A), p.yaw, out);
 }
 export const lean = (p, beat) => Math.sin((beat + p.phase) * Math.PI) * .45;
 export const castOf = (n, seed, night = () => false) => { const r = rand(seed); return Array.from({ length: n }, (_, i) => dancer(i, r, night(i))); };
